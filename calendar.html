@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="author" content="CIE Society" />
+    <meta name="description" content="Calendar of Events - CIE Society">
+    <link rel="icon" type="image/png" href="images/logo.jpg">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Document title -->
+    <title>Calendar - CIE Society</title>
+    <!-- Stylesheets & Fonts -->
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/cea.css">
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <style>
+        .calendar-section {
+            padding: 80px 20px;
+            background-color: #292933;
+            min-height: 100vh;
+        }
+
+        .calendar-container {
+            max-width: 1200px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .calendar-header h2 {
+            color: #fff;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .calendar-header p {
+            color: #f1efef;
+            font-size: 18px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .event-item {
+            background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .event-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-date {
+            color: #3498db;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .event-title {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .event-description {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .event-time {
+            color: #3498db;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .no-events {
+            text-align: center;
+            color: #ccc;
+            font-size: 18px;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header" class="dark">
+        <div class="header-inner">
+            <div class="container">
+                <!--Logo-->
+                <div id="logo">
+                    <a href="#">
+                        <span class="logo-dark">
+                            <img src="images/logo.jpg" style="height:60px; margin-right:10px;">
+                            CIE Society
+                        </span>
+                    </a>
+                </div>
+
+                <!--End: Logo-->
+
+                <!--Navigation Resposnive Trigger-->
+                <div id="mainMenu-trigger"> <a class="lines-button x"><span class="lines"></span></a> </div>
+                <!--end: Navigation Resposnive Trigger-->
+                <!--Navigation-->
+                <div id="mainMenu" class="light">
+                    <div class="container">
+                        <nav>
+                            <ul>
+                                <li><a href="index.html" class="scroll-to" style="font-size: large;">HOME</a></li>
+                                <li><a href="alumni.html" class="scroll-to" style="font-size: large;">OUR ALUMNI</a></li>
+                                <li><a href="calendar.html" class="scroll-to" style="font-size: large;">CALENDAR</a></li>
+                                <li><a href="#Sponsors" class="scroll-to" style="font-size: large;">Sponsors</a></li>
+                                <li><a href="events.html" class="scroll-to" style="font-size: large;">EVENTS</a></li>
+                                <li><a href="#fest" style="font-size: large;" target="_blank" class="scroll-to">CIE FEST</a></li>
+                                <li><a href="#contact" class="scroll-to" style="font-size: large;">CONTACT US</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <!--end: Navigation-->
+            </div>
+        </div>
+    </header>
+    <!-- end: Header -->
+
+    <!-- Calendar Section -->
+    <section class="calendar-section">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h2>Event Calendar</h2>
+                <p>Stay updated with all upcoming events and activities</p>
+            </div>
+
+            <div class="calendar-grid">
+                <!-- Event Item 1 -->
+                <div class="event-item">
+                    <div class="event-date">December 15, 2024</div>
+                    <div class="event-title">CEA Badminton League</div>
+                    <div class="event-description">Annual badminton tournament for all CIE students. Show your skills and compete for the championship title.</div>
+                    <div class="event-time">⏰ 2:00 PM - 6:00 PM</div>
+                </div>
+
+                <!-- Event Item 2 -->
+                <div class="event-item">
+                    <div class="event-date">December 20, 2024</div>
+                    <div class="event-title">CEA Freshie Night</div>
+                    <div class="event-description">Welcome party for new students. A night of fun, music, and networking with fellow CIE members.</div>
+                    <div class="event-time">⏰ 7:00 PM - 11:00 PM</div>
+                </div>
+
+                <!-- Event Item 3 -->
+                <div class="event-item">
+                    <div class="event-date">January 10, 2025</div>
+                    <div class="event-title">Technical Quiz Competition</div>
+                    <div class="event-description">Test your knowledge in civil engineering concepts. Prizes for top performers.</div>
+                    <div class="event-time">⏰ 3:00 PM - 5:00 PM</div>
+                </div>
+
+                <!-- Event Item 4 -->
+                <div class="event-item">
+                    <div class="event-date">January 25, 2025</div>
+                    <div class="event-title">Alumni Talk Series</div>
+                    <div class="event-description">Interactive session with successful CIE alumni sharing their industry experiences.</div>
+                    <div class="event-time">⏰ 4:00 PM - 6:00 PM</div>
+                </div>
+
+                <!-- Event Item 5 -->
+                <div class="event-item">
+                    <div class="event-date">February 15, 2025</div>
+                    <div class="event-title">Workshop: Sustainable Construction</div>
+                    <div class="event-description">Hands-on workshop on sustainable construction practices and green building materials.</div>
+                    <div class="event-time">⏰ 10:00 AM - 4:00 PM</div>
+                </div>
+
+                <!-- Event Item 6 -->
+                <div class="event-item">
+                    <div class="event-date">March 5, 2025</div>
+                    <div class="event-title">CIE Annual Fest</div>
+                    <div class="event-description">The biggest event of the year featuring technical competitions, cultural performances, and more.</div>
+                    <div class="event-time">⏰ 9:00 AM - 9:00 PM</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="background-grey p-t-40 p-b-0">
+        <div class="container">
+            <div class="row">
+
+                <!-- Location -->
+                <div class="col-lg-4">
+                    <div class="icon-box effect small clean">
+                        <div class="icon">
+                            <i class="fa fa-map-marker"></i>
+                        </div>
+                        <h3>Our Location</h3>
+                        <p>
+                            <strong>IIT Jodhpur:</strong><br>
+                            Indian Institute of Technology Jodhpur<br>
+                            IIT P.O. Jodhpur 600 036<br>
+                            Tamil Nadu, INDIA
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-lg-4">
+                    <div class="icon-box effect small clean">
+                        <div class="icon">
+                            <i class="fa fa-envelope"></i>
+                        </div>
+                        <h3>Mail</h3>
+                        <p>cie@smail.iitJ.ac.in</p>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="col-lg-4 m-b-5">
+                    <h4 style="color:black; text-align: center;">Our Social Media Platforms</h4>
+                    <div class="social-icons social-icons-light social-icons-colored-hover" style="padding-left: 10ch;">
+                        <ul>
+                            <li class="social-facebook">
+                                <a href="https://www.facebook.com/CEAIITMadras" target="_blank">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </li>
+                            <li class="social-twitter">
+                                <a href="" target="_blank">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li class="social-instagram">
+                                <a href="" target="_blank">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </li>
+                            <li class="social-linkedin">
+                                <a href="" target="_blank">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li class="social-youtube">
+                                <a href="" target="_blank">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- end: Footer -->
+
+    <!-- Scroll top -->
+    <a id="scrollTop"><i class="icon-chevron-up"></i><i class="icon-chevron-up"></i></a>
+
+    <!--Plugins-->
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+
+    <!--Template functions-->
+    <script src="js/functions.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('.scroll-to').on('click', function(e) {
+                e.preventDefault();
+                var target = $(this).attr('href');
+                if ($(target).length) {
+                    $('html, body').animate({
+                        scrollTop: $(target).offset().top
+                    }, 800);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
+
