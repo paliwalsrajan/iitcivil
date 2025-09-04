@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="author" content="" />
+    <meta name="description"
+        content="">
+    <link rel="icon" type="image/png" href="images/logo.jpg">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Document title -->
+    <title>CIE Society</title>
+    <!-- Stylesheets & Fonts -->
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/cea.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Body Inner -->
+    <div class="body-inner">
+        <!-- Header -->
+      <header id="header" class="dark" style="background-color: #ffffff !important; color: #000000 !important;" >
+            <div class="header-inner">
+                <div class="container">
+                    <!--Logo-->
+                    <div id="logo">
+                    <a href="#">
+                        <span class="logo-dark" style="color: #000000 !important;">
+                            <img src="images/logo.jpg" style="height:60px; margin-right:10px;">
+                            CIE Society
+                        </span>
+                    </a>
+                </div>
+
+                    <!--End: Logo-->
+
+                    <!--Navigation Resposnive Trigger-->
+                    <div id="mainMenu-trigger" style="color: #000000 !important;"> <a class="lines-button x" style="color: #000000 !important;"><span class="lines" style="background-color: #000000 !important;"></span></a> </div>
+                    <!--end: Navigation Resposnive Trigger-->
+                    <!--Navigation-->
+                    <div id="mainMenu" class="light" style="background-color: #ffffff !important;">
+                        <div class="container">
+                            <nav>
+                                <ul>
+                                    <li><a href="index.html" class="scroll-to" style="font-size: large; color: #000000 !important;" >HOME</a></li>
+                                      <li><a href="alumni.html" class="scroll-to" style="font-size: large; color: #000000 !important;">OUR ALUMNI</a>
+                                    </li>
+                                    <li><a href="calendar.html" class="scroll-to" style="font-size: large; color: #000000 !important;">CALENDAR</a></li>
+                                    <li><a href="#Sponsors" class="scroll-to" style="font-size: large; color: #000000 !important;" >Sponsors</a>
+                                    </li>
+                                   
+                                    <li><a href="events.html" class="scroll-to" style="font-size: large; color: #000000 !important;">EVENTS</a></li>
+                                    <li><a href="#fest" style="font-size: large; color: #000000 !important;" target="_blank" class="scroll-to"
+                                            >CIE FEST</a></li>
+                                    
+                                    </li>
+                                    <li><a href="#contact" class="scroll-to" style="font-size: large; color: #000000 !important;">CONTACT US</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                    <!--end: Navigation-->
+                </div>
+            </div>
+        </header>
+        <!-- end: Header -->
+
+        <!-- Full Screen Container -->
+        <div class="full-screen-container">
+            <div class="left-half">
+                <!-- Left half content goes here -->
+            </div>
+            <div class="right-half">
+                <!-- Right half content goes here -->
+            </div>
+        </div>
+
+    </div>
+    <!-- end: Body Inner -->
+
+    <!--Plugins-->
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+
+    <!--Template functions-->
+    <script src="js/functions.js"></script>
+    <script>
+  $(document).ready(function() {
+    $('.scroll-to').on('click', function(e) {
+      var target = $(this).attr('href');
+      if (target && target.startsWith('#') && $(target).length) {
+        e.preventDefault();
+        $('html, body').animate({ scrollTop: $(target).offset().top }, 800);
+      }
+    });
+    function setActiveNavItem() {
+      var currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      var currentHash = window.location.hash;
+      $('#mainMenu nav ul li a').removeClass('active');
+      if (currentPage === 'index.html' || currentPage === '') {
+        $('#mainMenu nav ul li a[href="index.html"]').addClass('active');
+      } else if (currentPage === 'alumni.html') {
+        $('#mainMenu nav ul li a[href="alumni.html"]').addClass('active');
+      } else if (currentPage === 'calendar.html') {
+        $('#mainMenu nav ul li a[href="calendar.html"]').addClass('active');
+      } else if (currentPage === 'events.html') {
+        $('#mainMenu nav ul li a[href="events.html"]').addClass('active');
+      } else if (currentPage === 'sponsors.html') {
+        $('#mainMenu nav ul li a[href="#Sponsors"]').addClass('active');
+      }
+      if (currentHash) {
+        $('#mainMenu nav ul li a[href="' + currentHash + '"]').addClass('active');
+      }
+    }
+    setActiveNavItem();
+    $(window).on('hashchange', setActiveNavItem);
+    $('#mainMenu nav ul li a').on('click', function() {
+      $('#mainMenu nav ul li a').removeClass('active');
+      $(this).addClass('active');
+    });
+  });
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        .full-screen-container {
+            width: 90%;
+            height: 70vh;
+            display: flex;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .left-half {
+            width: 50%;
+            height: 100%;
+            background-color: #f0f0f0;
+            border-right: 1px solid #ccc;
+        }
+
+        .right-half {
+            width: 50%;
+            height: 100%;
+            background-color: #e0e0e0;
+        }
+    </style>
+
+</body>
+
+</html>

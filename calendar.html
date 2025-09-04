@@ -16,19 +16,53 @@
     <link rel="stylesheet" href="css/cea.css">
     <!-- Font Awesome CDN for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <style>
+        /* Navbar styling to match index.html */
+        #header {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+        }
+        #header .header-inner { background-color: #ffffff !important; }
+        #header #logo a, #header #logo span { color: #000000 !important; }
+        #header #mainMenu { background-color: #ffffff !important; }
+        #header #mainMenu nav ul li a {
+            color: #000000 !important;
+            position: relative;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+        }
+        #header #mainMenu nav ul li a:hover { color: #333333 !important; }
+        #header #mainMenu nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.1); border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+        #header #mainMenu nav ul li a:hover::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            width: 8px; height: 3px; background: rgba(255,255,255,0.7); border-radius: 1.5px; transition: all 0.3s ease;
+        }
+        @keyframes glow { 0%{box-shadow:0 2px 8px rgba(255,255,255,.6)} 50%{box-shadow:0 2px 12px rgba(255,255,255,.9)} 100%{box-shadow:0 2px 8px rgba(255,255,255,.6)} }
+        #header * { color: #000000 !important; }
+        .logo-dark { color: #000000 !important; }
+        #mainMenu-trigger .lines-button .lines,
+        #mainMenu-trigger .lines-button .lines:before,
+        #mainMenu-trigger .lines-button .lines:after { background-color: #000000 !important; }
         .calendar-section {
             padding: 80px 20px;
-            background-color: #292933;
+            background-color: #ffffff;
             min-height: 100vh;
         }
 
         .calendar-container {
             max-width: 1200px;
             margin: auto;
-            background: rgba(255, 255, 255, 0.1);
+            background: #f0f0f0;
             border-radius: 20px;
             padding: 40px;
             backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
         }
 
         .calendar-header {
@@ -37,7 +71,7 @@
         }
 
         .calendar-header h2 {
-            color: #fff;
+            color: #000;
             font-size: 48px;
             margin-bottom: 10px;
         }
@@ -102,13 +136,13 @@
 
 <body>
     <!-- Header -->
-    <header id="header" class="dark">
+    <header id="header" class="dark" style="background-color: #ffffff !important; color: #000000 !important;">
         <div class="header-inner">
             <div class="container">
                 <!--Logo-->
                 <div id="logo">
                     <a href="#">
-                        <span class="logo-dark">
+                        <span class="logo-dark" style="color: #000000 !important;">
                             <img src="images/logo.jpg" style="height:60px; margin-right:10px;">
                             CIE Society
                         </span>
@@ -118,20 +152,20 @@
                 <!--End: Logo-->
 
                 <!--Navigation Resposnive Trigger-->
-                <div id="mainMenu-trigger"> <a class="lines-button x"><span class="lines"></span></a> </div>
+                <div id="mainMenu-trigger" style="color: #000000 !important;"> <a class="lines-button x" style="color: #000000 !important;"><span class="lines" style="background-color: #000000 !important;"></span></a> </div>
                 <!--end: Navigation Resposnive Trigger-->
                 <!--Navigation-->
-                <div id="mainMenu" class="light">
+                <div id="mainMenu" class="light" style="background-color: #ffffff !important;">
                     <div class="container">
                         <nav>
                             <ul>
-                                <li><a href="index.html" class="scroll-to" style="font-size: large;">HOME</a></li>
-                                <li><a href="alumni.html" class="scroll-to" style="font-size: large;">OUR ALUMNI</a></li>
-                                <li><a href="calendar.html" class="scroll-to" style="font-size: large;">CALENDAR</a></li>
-                                <li><a href="#Sponsors" class="scroll-to" style="font-size: large;">Sponsors</a></li>
-                                <li><a href="events.html" class="scroll-to" style="font-size: large;">EVENTS</a></li>
-                                <li><a href="#fest" style="font-size: large;" target="_blank" class="scroll-to">CIE FEST</a></li>
-                                <li><a href="#contact" class="scroll-to" style="font-size: large;">CONTACT US</a></li>
+                                <li><a href="index.html" class="scroll-to" style="font-size: large; color: #000000 !important;">HOME</a></li>
+                                <li><a href="alumni.html" class="scroll-to" style="font-size: large; color: #000000 !important;">OUR ALUMNI</a></li>
+                                <li><a href="calendar.html" class="scroll-to" style="font-size: large; color: #000000 !important;">CALENDAR</a></li>
+                                <li><a href="#Sponsors" class="scroll-to" style="font-size: large; color: #000000 !important;">Sponsors</a></li>
+                                <li><a href="events.html" class="scroll-to" style="font-size: large; color: #000000 !important;">EVENTS</a></li>
+                                <li><a href="#fest" style="font-size: large; color: #000000 !important;" target="_blank" class="scroll-to">CIE FEST</a></li>
+                                <li><a href="#contact" class="scroll-to" style="font-size: large; color: #000000 !important;">CONTACT US</a></li>
                             </ul>
                         </nav>
                     </div>
@@ -286,14 +320,40 @@
 
     <script>
         $(document).ready(function() {
+            // Smooth scrolling for anchor links
             $('.scroll-to').on('click', function(e) {
-                e.preventDefault();
                 var target = $(this).attr('href');
-                if ($(target).length) {
-                    $('html, body').animate({
-                        scrollTop: $(target).offset().top
-                    }, 800);
+                if (target && target.startsWith('#') && $(target).length) {
+                    e.preventDefault();
+                    $('html, body').animate({ scrollTop: $(target).offset().top }, 800);
                 }
+            });
+
+            // Active nav state based on page/hash
+            function setActiveNavItem() {
+                var currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                var currentHash = window.location.hash;
+                $('#mainMenu nav ul li a').removeClass('active');
+                if (currentPage === 'index.html' || currentPage === '') {
+                    $('#mainMenu nav ul li a[href="index.html"]').addClass('active');
+                } else if (currentPage === 'alumni.html') {
+                    $('#mainMenu nav ul li a[href="alumni.html"]').addClass('active');
+                } else if (currentPage === 'calendar.html') {
+                    $('#mainMenu nav ul li a[href="calendar.html"]').addClass('active');
+                } else if (currentPage === 'events.html') {
+                    $('#mainMenu nav ul li a[href="events.html"]').addClass('active');
+                } else if (currentPage === 'sponsors.html') {
+                    $('#mainMenu nav ul li a[href="#Sponsors"]').addClass('active');
+                }
+                if (currentHash) {
+                    $('#mainMenu nav ul li a[href="' + currentHash + '"]').addClass('active');
+                }
+            }
+            setActiveNavItem();
+            $(window).on('hashchange', setActiveNavItem);
+            $('#mainMenu nav ul li a').on('click', function() {
+                $('#mainMenu nav ul li a').removeClass('active');
+                $(this).addClass('active');
             });
         });
     </script>
@@ -301,4 +361,9 @@
 </body>
 
 </html>
+
+
+
+
+
 
