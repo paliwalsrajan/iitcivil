@@ -32,21 +32,74 @@
         #header #logo a,
         #header #logo span {
             color: #000000 !important;
+            font-weight: bold !important;
         }
         
         #header #mainMenu {
             background-color: #ffffff !important;
         }
         
+        /* Navbar layout - Logo left, Navigation right */
+        #header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            padding-left: 0;
+        }
+        
+        #header #logo {
+            flex-shrink: 0;
+            margin-right: 60px;
+        }
+        
+        #header #mainMenu {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        #header #mainMenu .container {
+            width: 100%;
+            max-width: none;
+            padding: 0;
+        }
+        
+        #header #mainMenu nav ul {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            gap: 15px;
+        }
+        
+        #header #mainMenu nav ul li {
+            margin: 0;
+            padding: 0;
+        }
+        
         #header #mainMenu nav ul li a {
             color: #000000 !important;
             position: relative;
-            padding: 15px 20px;
+            padding: 15px 12px;
+            font-size: 16px !important;
+            font-weight: bold !important;
+            white-space: nowrap;
             transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
         }
         
         #header #mainMenu nav ul li a:hover {
             color: #333333 !important;
+        }
+        
+        #mainMenu-trigger {
+            flex-shrink: 0;
+            margin-left: 20px;
         }
         
         /* Active indicator - transparent layer covering text */
@@ -109,6 +162,192 @@
         #mainMenu-trigger .lines-button .lines:after {
             background-color: #000000 !important;
         }
+        
+        /* Responsive design for mobile */
+        @media (max-width: 1200px) {
+            #header #mainMenu nav ul li a {
+                padding: 12px 10px;
+                font-size: 15px !important;
+                font-weight: bold !important;
+            }
+            #header #mainMenu nav ul {
+                gap: 12px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            #header #mainMenu nav ul li a {
+                padding: 10px 8px;
+                font-size: 14px !important;
+                font-weight: bold !important;
+            }
+            #header #mainMenu nav ul {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #header .container {
+                flex-wrap: wrap;
+            }
+            
+            #header #mainMenu {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            #header #mainMenu nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+            
+            #header #mainMenu nav ul li a {
+                padding: 8px 6px;
+                font-size: 13px !important;
+                font-weight: bold !important;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            #header #mainMenu nav ul li a {
+                padding: 6px 4px;
+                font-size: 12px !important;
+                font-weight: bold !important;
+            }
+            #header #mainMenu nav ul {
+                gap: 5px;
+            }
+        }
+        /* Team Section Styling (match team.html) */
+        .team-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .team-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .team-header h1 {
+            font-size: 48px;
+            color: #333333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .team-header p {
+            font-size: 18px;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .team-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+        }
+        .team-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid #f0f0f0;
+            transition: border-color 0.3s ease;
+        }
+        .team-card:hover .team-image {
+            border-color: #3498db;
+        }
+        .team-name {
+            font-size: 24px;
+            color: #333333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .team-position {
+            font-size: 18px;
+            color: #3498db;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .team-description {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .team-social a:hover {
+            background: #3498db;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .team-section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+            margin: 60px 0;
+        }
+        /* Custom row helpers for explicit 1-3-1 layout */
+        .team-grid.one {
+            grid-template-columns: 1fr;
+            max-width: 340px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .team-grid.three {
+            grid-template-columns: repeat(3, minmax(300px, 1fr));
+        }
+        @media (max-width: 768px) {
+            .team-header h1 { font-size: 36px; }
+            .team-grid { grid-template-columns: 1fr; gap: 30px; }
+            .team-card { padding: 20px; }
+        }
     </style>
 
 </head>
@@ -145,19 +384,14 @@
                         <div class="container">
                             <nav>
                                 <ul>
-                                    <li><a href="index.html" class="scroll-to active" style="font-size: large; color: #000000 !important;" >HOME</a></li>
-                                      <li><a href="alumni.html" class="scroll-to" style="font-size: large; color: #000000 !important;">OUR ALUMNI</a>
-                                    </li>
-                                    <li><a href="calendar.html" class="scroll-to" style="font-size: large; color: #000000 !important;">CALENDAR</a></li>
-                                    <li><a href="#Sponsors" class="scroll-to" style="font-size: large; color: #000000 !important;" >Sponsors</a>
-                                    </li>
-                                   
-                                    <li><a href="events.html" class="scroll-to" style="font-size: large; color: #000000 !important;">EVENTS</a></li>
-                                    <li><a href="#fest" style="font-size: large; color: #000000 !important;" target="_blank" class="scroll-to"
-                                            >CIE FEST</a></li>
-                                    
-                                    </li>
-                                    <li><a href="#contact" class="scroll-to" style="font-size: large; color: #000000 !important;">CONTACT US</a></li>
+                                    <li><a href="index.html" class="scroll-to active">HOME</a></li>
+                                    <li><a href="alumni.html" class="scroll-to">OUR ALUMNI</a></li>
+                                    <li><a href="calendar.html" class="scroll-to">CALENDAR</a></li>
+                                    <li><a href="team.html" class="scroll-to">OUR TEAM</a></li>
+                                    <li><a href="#Sponsors" class="scroll-to">Sponsors</a></li>
+                                    <li><a href="events.html" class="scroll-to">EVENTS</a></li>
+                                    <li><a href="#fest" target="_blank" class="scroll-to">CIE FEST</a></li>
+                                    <li><a href="#contact" class="scroll-to">CONTACT US</a></li>
                                 </ul>
                             </nav>
                         </div>
@@ -218,7 +452,7 @@
 <!--end: Inspiro Slider -->
 
 <!-- ABOUT US SECTION -->
-<section id="about" style="padding: 40px 20px 0 20px; background-color: #ffffff;">
+<section id="about" style="padding: 40px 20px 0 20px; background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);">
     <div class="container">
         <div class="about-wrapper">
         <!-- Heading -->
@@ -288,7 +522,7 @@
         margin: 0 auto;
         background: #f0f0f0; /* light grey */
         border-radius: 20px;
-        padding: 40px 40px 900px 40px;
+        padding: 40px 40px 860px 40px;
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
     }
     .about-row {
@@ -355,81 +589,81 @@
     }
 </style>
 
-<!-- ALUMNI SECTION -->
-<section id="AlumniSection" style="padding: 80px 20px; background-color: #292933; margin-top: 60px;">
-  <div class="heading-text heading-section text-center">
-    <h2 style="color: #fff; font-size: 48px; margin-bottom: 10px;">OUR TEAM</h2>
-  </div>
-
-  <div class="container" style="max-width: 1200px; margin: auto; margin-top: 150px; display: flex; flex-direction: column; gap: 120px; align-items: center;">
-
-    <!-- Alumni Card 1 -->
-    <div style="background: linear-gradient(135deg, #1a1a1a, #2b2b2b); border-radius: 20px; padding: 30px; width: 330px; position: relative; box-shadow: 0 4px 30px rgba(0,0,0,0.4); transition: 0.3s;">
-      <img src="images/alumni/alumni3.jpg" alt="Alumni 1" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; position: absolute; top: -75px; left: calc(50% - 75px); border: 4px solid #3498db;">
-      <div style="text-align: center; margin-top: 60px;">
-        <h3 style="color: #3498db; margin-bottom: 10px;">Deepika Bhattu
-</h3>
-        <p style="color: #ccc; font-size: 18px; font-weight: bold;">H.O.D.</p>
-        <a href="https://linkedin.com/in/deepika-bhattu-18b8a215a" target="_blank" style="color: #3498db; font-size: 20px; display: inline-block; margin-top: 10px;">
-          <i class="fab fa-linkedin"></i>
-        </a>
-      </div>
-    </div>
-
-    <!-- Faculty Advisors Row -->
-    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; width: 100%;">
-      <!-- Alumni Card 2 -->
-      <div style="background: linear-gradient(135deg, #1a1a1a, #2b2b2b); border-radius: 20px; padding: 30px; width: 330px; position: relative; box-shadow: 0 4px 30px rgba(0,0,0,0.4); transition: 0.3s;">
-        <img src="images/alumni/alumni4.jpg" alt="Alumni 2" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; position: absolute; top: -75px; left: calc(50% - 75px); border: 4px solid #3498db;">
-        <div style="text-align: center; margin-top: 60px;">
-          <h3 style="color: #3498db; margin-bottom: 10px;">Saran Aadhar
-</h3>
-          <p style="color: #ccc; font-weight: bold; font-size: 18px;">Faculty Advisor</p>
-          <a href="https://linkedin.com/in/saran-aadhar-a7b43a106" target="_blank" style="color: #3498db; font-size: 20px; display: inline-block; margin-top: 10px;">
-            <i class="fab fa-linkedin"></i>
-          </a>
+<!-- OUR TEAM SECTION (match team.html styles/layout) -->
+<section class="team-section" style="padding-top: 40px;">
+    <div class="team-container">
+        <div class="team-header">
+            <h1>Our Team</h1>
+            <p>Meet the dedicated members who make CIE Society a vibrant and successful community at IIT Jodhpur.</p>
         </div>
-      </div>
 
-      <!-- Alumni Card 4 -->
-      <div style="background: linear-gradient(135deg, #1a1a1a, #2b2b2b); border-radius: 20px; padding: 30px; width: 330px; position: relative; box-shadow: 0 4px 30px rgba(0,0,0,0.4); transition: 0.3s;">
-        <img src="images/alumni/akshayimg.jpg" alt="Alumni 4" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; position: absolute; top: -75px; left: calc(50% - 75px); border: 4px solid #3498db;">
-        <div style="text-align: center; margin-top: 60px;">
-          <h3 style="color: #3498db; margin-bottom: 10px;">Akshay Gupta</h3>
-          <p style="color: #ccc; font-weight: bold; font-size: 18px;">Faculty Advisor</p>
-          <a href="https://www.linkedin.com/in/akshay-gupta-47a562137?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" style="color: #3498db; font-size: 20px; display: inline-block; margin-top: 10px;">
-            <i class="fab fa-linkedin"></i>
-          </a>
+        <!-- Row 1: Only Deepika Bhattu -->
+        <div class="team-grid one">
+            <div class="team-card">
+                <img src="images/alumni/alumni3.jpg" alt="Deepika Bhattu" class="team-image">
+                <h3 class="team-name">Deepika Bhattu</h3>
+                <p class="team-position">Head of Department</p>
+                <p class="team-description">Leading the Civil & Infrastructure Engineering department with expertise and vision.</p>
+                <div class="team-social">
+                    <a href="https://linkedin.com/in/deepika-bhattu-18b8a215a" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
 
-      <!-- Alumni Card 5 -->
-      <div style="background: linear-gradient(135deg, #1a1a1a, #2b2b2b); border-radius: 20px; padding: 30px; width: 330px; position: relative; box-shadow: 0 4px 30px rgba(0,0,0,0.4); transition: 0.3s;">
-        <img src="images/alumni/aaliimg.jpg" alt="Alumni 5" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; position: absolute; top: -75px; left: calc(50% - 75px); border: 4px solid #3498db;">
-        <div style="text-align: center; margin-top: 60px;">
-          <h3 style="color: #3498db; margin-bottom: 10px;">Aali Pant</h3>
-          <p style="color: #ccc; font-weight: bold; font-size: 18px;">Faculty Advisor</p>
-          <a href="https://www.linkedin.com/in/aali-pant?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" style="color: #3498db; font-size: 20px; display: inline-block; margin-top: 10px;">
-            <i class="fab fa-linkedin"></i>
-          </a>
+        <!-- Row 2: Aali Pant, Saran Aadhar, Akshay Gupta -->
+        <div class="team-grid three">
+            <div class="team-card">
+                <img src="images/alumni/aaliimg.jpg" alt="Aali Pant" class="team-image">
+                <h3 class="team-name">Aali Pant</h3>
+                <p class="team-position">Faculty Advisor</p>
+                <p class="team-description">Supporting student initiatives and promoting excellence in civil engineering.</p>
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/aali-pant" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="images/alumni/alumni4.jpg" alt="Saran Aadhar" class="team-image">
+                <h3 class="team-name">Saran Aadhar</h3>
+                <p class="team-position">Faculty Advisor</p>
+                <p class="team-description">Providing guidance and support to help students excel in their academic and professional journey.</p>
+                <div class="team-social">
+                    <a href="https://linkedin.com/in/saran-aadhar-a7b43a106" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="images/alumni/akshayimg.jpg" alt="Akshay Gupta" class="team-image">
+                <h3 class="team-name">Akshay Gupta</h3>
+                <p class="team-position">Faculty Advisor</p>
+                <p class="team-description">Mentoring students and fostering innovation in civil engineering education.</p>
+                <div class="team-social">
+                    <a href="https://www.linkedin.com/in/akshay-gupta-47a562137" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
+
+        <!-- Row 3: Ashwini Pratap Singh -->
+        <div class="team-grid one">
+            <div class="team-card">
+                <img src="images/alumni/ashwiniimg.jpg" alt="Ashwini Pratap Singh" class="team-image">
+                <h3 class="team-name">Ashwani Pratap Singh</h3>
+                <p class="team-position">Secretary</p>
+                <p class="team-description">Coordinating society activities and ensuring smooth operations of all events and initiatives.</p>
+                <div class="team-social">
+                    <a href="#" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <!-- Alumni Card 3 -->
-      <div style="background: linear-gradient(135deg, #1a1a1a, #2b2b2b); border-radius: 20px; padding: 30px; width: 330px; position: relative; box-shadow: 0 4px 30px rgba(0,0,0,0.4); transition: 0.3s;">
-      <img src="images/alumni/Phanindra.jpg" alt="Alumni 3" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; position: absolute; top: -75px; left: calc(50% - 75px); border: 4px solid #3498db;">
-      <div style="text-align: center; margin-top: 60px;">
-        <h3 style="color: #3498db; margin-bottom: 10px;">Ashwini Pratap Singh</h3>
-        <p style="color: #ccc; font-weight: bold; font-size: 18px;">Secretary</p>
-        <a href="" target="_blank" style="color: #3498db; font-size: 20px; display: inline-block; margin-top: 10px;">
-          <i class="fab fa-linkedin"></i>
-        </a>
-      </div>
-    </div>
-
-
-  </div>
 </section>
 
 
@@ -618,29 +852,29 @@
       }
     });
     
-    // Set active navbar item based on current page
-    function setActiveNavItem() {
-      var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-      var currentHash = window.location.hash;
+             // Set active navbar item based on current page
+             function setActiveNavItem() {
+               var currentPage = window.location.pathname.split('/').pop() || 'index.html';
+               var currentHash = window.location.hash;
+               
+               // Remove all active classes first
+               $('#mainMenu nav ul li a').removeClass('active');
+               
+               // Set active class based on current page
+               if (currentPage === 'index.html' || currentPage === '') {
+                 $('#mainMenu nav ul li a[href="index.html"]').addClass('active');
+               } else if (currentPage === 'alumni.html') {
+                 $('#mainMenu nav ul li a[href="alumni.html"]').addClass('active');
+               } else if (currentPage === 'calendar.html') {
+                 $('#mainMenu nav ul li a[href="calendar.html"]').addClass('active');
+               } else if (currentPage === 'team.html') {
+                 $('#mainMenu nav ul li a[href="team.html"]').addClass('active');
+               } else if (currentPage === 'events.html') {
+                 $('#mainMenu nav ul li a[href="events.html"]').addClass('active');
+               }
       
-      // Remove all active classes first
-      $('#mainMenu nav ul li a').removeClass('active');
-      
-      // Set active class based on current page
-      if (currentPage === 'index.html' || currentPage === '') {
-        $('#mainMenu nav ul li a[href="index.html"]').addClass('active');
-      } else if (currentPage === 'alumni.html') {
-        $('#mainMenu nav ul li a[href="alumni.html"]').addClass('active');
-      } else if (currentPage === 'calendar.html') {
-        $('#mainMenu nav ul li a[href="calendar.html"]').addClass('active');
-      } else if (currentPage === 'events.html') {
-        $('#mainMenu nav ul li a[href="events.html"]').addClass('active');
-      } else if (currentPage === 'sponsors.html') {
-        $('#mainMenu nav ul li a[href="#Sponsors"]').addClass('active');
-      }
-      
-      // Set active class for hash-based navigation
-      if (currentHash) {
+      // Set active class for hash-based navigation (exclude Sponsors and CIE Fest)
+      if (currentHash && currentHash !== '#Sponsors' && currentHash !== '#fest') {
         $('#mainMenu nav ul li a[href="' + currentHash + '"]').addClass('active');
       }
     }
@@ -653,8 +887,12 @@
       setActiveNavItem();
     });
     
-    // Add click handler to update active state
+    // Add click handler to update active state (exclude Sponsors and CIE Fest)
     $('#mainMenu nav ul li a').on('click', function() {
+      var href = $(this).attr('href');
+      if (href === '#Sponsors' || href === '#fest') {
+        return; // do not set active for Sponsors or CIE Fest
+      }
       $('#mainMenu nav ul li a').removeClass('active');
       $(this).addClass('active');
     });
